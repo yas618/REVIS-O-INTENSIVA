@@ -1,9 +1,4 @@
-export default function PainelAlunos() {
-  const alunos = [
-    { id: 1, nome: "Felipe" },
-    { id: 2, nome: "Ana" }
-  ]
-
+export default function PainelAlunos({ alunos }) {
   return (
     <ul>
       {alunos.map(a => (

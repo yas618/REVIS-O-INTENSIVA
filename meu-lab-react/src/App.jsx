@@ -11,41 +11,44 @@ import Catalogo from "./components/Catalogo"
 import PainelVip from "./components/PainelVip"
 import DepositoDuplo from "./components/DepositoDuplo"
 import AtualizaOcupacao from "./components/AtualizaOcupacao"
+import Disjuntor from "./components/Disjuntor"
 
 export default function App() {
   const pageStyle = {
     fontFamily: "Arial, sans-serif",
     background: "linear-gradient(135deg,#ffe4f1,#ffd6ec)",
     minHeight: "100vh",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "10px",
     padding: "20px"
   }
 
   const cardStyle = {
     background: "#fff",
     padding: "20px",
-    margin: "20px auto",
+    width: "100%",
     maxWidth: "420px",
     borderRadius: "20px",
-    boxShadow: "0 10px 30px rgba(214,51,132,0.15)"
+    boxShadow: "0 10px 30px rgba(214,51,132,0.15)",
+    textAlign: "center"
   }
 
   return (
     <div style={pageStyle}>
       <h1 style={{ textAlign: "center", color: "#d63384" }}>
-        🎀 Meu App 
+        💻 Sistema Yasmin Porto
       </h1>
 
-      
       <div style={cardStyle}>
-        <CartaoUsuario nomePerfil="Porto" idade={17} />
+        <CartaoUsuario nomePerfil="Yasmin Porto" idade={17} />
       </div>
 
-      
       <div style={cardStyle}>
         <ContadorTravado />
       </div>
 
-      
       <div style={cardStyle}>
         <ListaInvisivel />
       </div>
@@ -57,27 +60,22 @@ export default function App() {
         ]} />
       </div>
 
-   
       <div style={cardStyle}>
         <AlertaPerigoso />
       </div>
 
-      
       <div style={cardStyle}>
         <BuscaSegura />
       </div>
 
-     
       <div style={cardStyle}>
         <Mural />
       </div>
 
-      
       <div style={cardStyle}>
         <PuxadorInfinito />
       </div>
 
-     
       <div style={cardStyle}>
         <Catalogo produtos={[
           { id: 1, nome: "Bolsa" },
@@ -90,17 +88,18 @@ export default function App() {
         <PainelVip isVip={true} />
       </div>
 
-      
       <div style={cardStyle}>
         <DepositoDuplo />
       </div>
 
-    
       <div style={cardStyle}>
         <AtualizaOcupacao />
       </div>
 
-  
+      <div style={cardStyle}>
+        <Disjuntor />
+      </div>
+
       <div style={cardStyle}>
         <CaixaVermelha />
       </div>

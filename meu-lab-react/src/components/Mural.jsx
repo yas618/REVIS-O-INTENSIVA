@@ -1,21 +1,27 @@
 import { useState } from "react"
 
 export default function Mural() {
-  const [tweets, setTweets] = useState(["Estudando React"])
+  const [tweets, setTweets] = useState([])
+  const [texto, setTexto] = useState("")
 
   const enviarTweet = () => {
-    setTweets(prev => [...prev, "Novo tweet"])
+    if (texto.trim() === "") return
+    setTweets(prev => [...prev, texto])
+    setTexto("")
   }
 
   return (
     <div>
-      <button onClick={enviarTweet}>
-        Postar
-      </button>
+      <input
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        placeholder="Escreva algo..."
+      />
+      <button onClick={enviarTweet}>Postar</button>
 
       <ul>
-        {tweets.map((tweet, index) => (
-          <li key={index}>{tweet}</li>
+        {tweets.map((tweet, i) => (
+          <li key={i}>{tweet}</li>
         ))}
       </ul>
     </div>
